@@ -1,14 +1,16 @@
 import FoodCardMacros from '../FoodCardMacros/FoodCardMacros'
 import { Trash2 } from "lucide-react";
 import './FoodCard.css'
+import { useFoodCards } from '../../context/FoodCardsContext';
 
 const FoodCard = (props) => {
     const {
         foodCard,
-        deleteCard,
     } = props
 
-    const {id, title, weight, foodImg} = foodCard
+    const {deleteFood} = useFoodCards()
+
+    const {id, title, weight, imageUrl} = foodCard
 
     return (
         <li className='food-card'>
@@ -16,7 +18,7 @@ const FoodCard = (props) => {
                 <div className='food-card__preview-photo'>
                     <img
                     className="food-card__img" 
-                    src={foodImg} 
+                    src={imageUrl} 
                     alt={title}
                      />
                 </div>
@@ -34,7 +36,7 @@ const FoodCard = (props) => {
                 />
                 <button 
                 className='food-card__delete-button'
-                onClick={() => deleteCard(id)}
+                onClick={() => deleteFood(id)}
                 >
                 <div className='food-card__delete-icon'>
                     <Trash2 size={24}/>

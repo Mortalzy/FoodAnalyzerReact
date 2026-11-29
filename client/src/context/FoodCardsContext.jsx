@@ -23,13 +23,22 @@ const FoodCardsProvider = ({children}) => {
         }
     }
 
+     const addFood = async (food) => {
+        try {
+            const newFood = await createFoodApi(food, token)
+
+            setFoodCards(prev => [newFood, ...prev])
+        }
+        catch (e) {
+            console.log(e.message)
+        }
+    }
+
     const deleteFood = async (food_id) => {
         try {
             const deleted = await deleteFoodByIdApi(food_id, token)
 
-            const updatedFoods = foodCards.filter(food => food.id !== deleted.id)
-
-            setFoodCards(updatedFoods)
+            setFoodCards(prev => prev.filter(food => food.id !== food_id))
         } 
         catch (e) {
             console.log(e.message)
@@ -45,24 +54,13 @@ const FoodCardsProvider = ({children}) => {
         }
     }
 
-    const addFood = async (food) => {
-        try {
-            const newFood = await createFoodApi(food, token)
-
-            setFoodCards(prev => [newFood, ...prev])
-        }
-        catch (e) {
-            console.log(e.message)
-        }
-    }
-
     return (
         <FoodCardsContext.Provider
         value={{
             foodCards,
+            addFood,
             deleteFood,
             deleteAll,
-            addFood
         }}
         >
             {children}

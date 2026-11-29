@@ -8,20 +8,6 @@ const MacrosContext = createContext({})
 const MacrosContextProvider = ({children}) => {
     const {foodCards} = useFoodCards()
 
-    const humanParameters = JSON.parse(localStorage.getItem('humanParameters')) ?? {
-        age: 0,
-        weight: 0,
-        height: 0,
-        gender: 'Male',
-    }
-
-    const {
-        age,
-        weight,
-        height,
-        gender,
-    } = humanParameters
-
     const dailyMacros = JSON.parse(localStorage.getItem('dailyMacros')) ?? {
         dailyCalories: 0,
         dailyProteins: 0,
@@ -53,7 +39,6 @@ const MacrosContextProvider = ({children}) => {
             dailyProteins,
             dailyFats,
             dailyCarbs,
-            age, weight, height, gender
         }}>
             {children}
         </MacrosContext.Provider>

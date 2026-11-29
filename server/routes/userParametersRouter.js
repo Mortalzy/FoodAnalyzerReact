@@ -4,10 +4,12 @@ const router = Router()
 
 import { 
     createUserParameters,
-    getUserParametersByUserId
- } from "../controllers/userController.js";
+    getUserParameters
+} from "../controllers/userParametersController.js";
 
-router.post('/', createUserParameters)
-router.get('/:id', getUserParametersByUserId)
+import authMiddleware from '../middlewares/authMiddleware.js'
+
+router.post('/', authMiddleware, createUserParameters)
+router.get('/', authMiddleware, getUserParameters)
 
 export default router

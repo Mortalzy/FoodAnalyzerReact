@@ -4,7 +4,8 @@ const API = {
     FOOD_ANALYZE: `${defaultApi}/foods/analyze`,
     LOGIN: `${defaultApi}/auth/login`,
     REGISTER: `${defaultApi}/auth/register`,
-    FOOD: `${defaultApi}/foods`
+    FOOD: `${defaultApi}/foods`,
+    USER_PARAMETERS: `${defaultApi}/user-parameters`,
 }
 
 const ROUTES = {

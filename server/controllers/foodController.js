@@ -81,6 +81,14 @@ const deleteFoodById = async (req, res) => {
     try {
         const user_id = req.user.id
         const food_id = req.params.id
+
+        const deletedFood = await Food.destroy({where: {
+            user_id: user_id,
+            id: food_id,
+        }})
+
+
+        return res.status(200).json(deletedFood)
         
     }
     catch (e) {
@@ -90,9 +98,13 @@ const deleteFoodById = async (req, res) => {
 
 const deleteAllFoods = async (req, res) => {
     try {
-        await Food.destroy()
+        const user_id = req.user.id
 
-        return res.status(200).json([])
+        const deletedItems = await Food.destroy({where: {
+            user_id: user_id
+        }})
+
+        return res.status(200).json(deletedItems)
     }
     catch(e) {
         return res.status(500).json({message: e.message})

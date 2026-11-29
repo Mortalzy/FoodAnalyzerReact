@@ -1,10 +1,8 @@
 import UserParameterers from "../models/UserParameters.js"
-import { User } from "../models/index.js"
 
 const createUserParameters = async (req, res) => {
     try {
         const {
-            user_id,
             age,
             weight,
             height,
@@ -14,6 +12,8 @@ const createUserParameters = async (req, res) => {
             targetWeight,
             mealsPerDay,
         } = req.body
+
+        const user_id = req.user.id
 
         const userParameters = await UserParameterers.create({
             user_id,
@@ -34,15 +34,9 @@ const createUserParameters = async (req, res) => {
     }
 }
 
-const getUserParametersByUserId = async (req, res) => {
+const getUserParameters = async (req, res) => {
     try {
-        const user_id = req.params.id
-
-        const user = await User.findByPk(user_id)
-
-        if (!user) {
-            return res.status(404).json({message: "Не найден пользователь с заданным id"})
-        }
+        const user_id = req.user.id
 
         const userParameters = await UserParameterers.findOne({where: {
             user_id: user_id,
@@ -62,5 +56,5 @@ const getUserParametersByUserId = async (req, res) => {
 
 export {
     createUserParameters,
-    getUserParametersByUserId,
+    getUserParameters,
 }

@@ -10,7 +10,7 @@ const PORT = process.env.PORT || 3001
 const app = express()
 
 app.use(cors())
-app.use(express.json())
+app.use(express.json({limit: "15mb"}))
 
 import authRouter from './routes/authRouter.js'
 import foodRouter from './routes/foodRouter.js'

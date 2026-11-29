@@ -19,7 +19,7 @@ const Food = sequelize.define('food', {
     },
 
     imageUrl: {
-        type: DataTypes.STRING,
+        type: DataTypes.TEXT,
         allowNull: false,
     },
 

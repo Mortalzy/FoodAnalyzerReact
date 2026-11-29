@@ -20,6 +20,6 @@ router.post('/analyze', upload.single('image'), analyzeFood)
 router.post('/', authMiddleware, createFood)
 router.get('/', authMiddleware, getFoods)
 router.delete('/:id', authMiddleware, deleteFoodById)
-router.delete('/', deleteAllFoods)
+router.delete('/', authMiddleware, deleteAllFoods)
 
 export default router

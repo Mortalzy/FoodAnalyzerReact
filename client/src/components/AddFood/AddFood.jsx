@@ -59,7 +59,7 @@ const AddFood = () => {
           imageUrl: foodImg,
         }
 
-        addFood(foodCard)
+        await addFood(foodCard)
       }
       catch (error) {
         console.log(error.message);
